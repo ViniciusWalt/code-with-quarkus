@@ -7,9 +7,16 @@ O script pede o URL remoto se o GitHub CLI (gh) não estiver disponível.
 #>
 
 function Run-Git([string]$args) {
-    $p = Start-Process git -ArgumentList $args -NoNewWindow -Wait -PassThru -RedirectStandardOutput stdout.txt -RedirectStandardError stderr.txt
-    Get-Content stdout.txt -ErrorAction SilentlyContinue
-    Get-Content stderr.txt -ErrorAction SilentlyContinue
+    # Segurança: não chamar Start-Process com argumento vazio
+    if (-not $args -or $args.Trim() -eq '') { return '' }
+    # Divide argumentos em array para passar corretamente ao git
+    $argArray = $args -split '\s+'
+    try {
+        $output = & git @argArray 2>&1
+        return $output
+    } catch {
+        return $_.Exception.Message
+    }
 }
 
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) {

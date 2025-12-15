@@ -1,5 +1,10 @@
 # code-with-quarkus
 
+
+Quarkus getting-started: serviço REST simples
+
+Versão: 0.1.0
+
 Repositório de exemplo para praticar desenvolvimento back-end com Java + Quarkus.
 
 Descrição
