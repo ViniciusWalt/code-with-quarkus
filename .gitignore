@@ -1,3 +1,26 @@
+# Java / Maven / Quarkus
+target/
+**/target/
+.mvn/
+.mvn/wrapper/maven-wrapper.jar
+*.log
+quarkus.log
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Maven local repository should NOT be committed
+.m2/repository/
+
+# archives
+*.zip
+*.tar.gz
 # Maven / target
 target/
 *.log

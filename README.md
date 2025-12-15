@@ -1,5 +1,64 @@
 # code-with-quarkus
 
+Repositório de exemplo para praticar desenvolvimento back-end com Java + Quarkus.
+
+Descrição
+---------
+Projeto mínimo gerado com Quarkus que expõe um endpoint `/hello`.
+
+Pré-requisitos
+--------------
+- JDK 21 (recomendado Temurin/Adoptium)
+- Maven (pode usar o wrapper `mvnw` incluído)
+- Git
+
+Como rodar localmente (desenv - Quarkus Dev Mode)
+------------------------------------------------
+1. Abra um terminal na pasta do projeto.
+2. Inicie o modo de desenvolvimento:
+
+```powershell
+./mvnw.cmd quarkus:dev
+```
+
+3. Acesse o endpoint:
+
+```
+http://localhost:8080/hello
+```
+
+Build e testes
+--------------
+- Build (empacotar):
+
+```powershell
+./mvnw.cmd -B package
+```
+
+- Executar todos os testes (unit + integration):
+
+```powershell
+./mvnw.cmd -B verify
+```
+
+Preparar antes de subir para o GitHub
+-----------------------------------
+1. Confirme que `target/` não está commitado. O `.gitignore` já inclui `target`.
+2. Revise arquivos sensíveis (nenhum segrego deve ser enviado).
+
+Dicas de migração para outra máquina
+------------------------------------
+Veja `MIGRATE.md` para passos rápidos: instalar JDK 21, clonar repo, usar `./mvnw.cmd` e rodar `quarkus:dev`.
+
+Contribuições
+-------------
+Pull requests são bem-vindos. Para dúvidas abra uma issue.
+
+Licença
+-------
+MIT — veja o arquivo `LICENSE`.
+# code-with-quarkus
+
 Projeto exemplo gerado com Quarkus — ponto de partida para aprender a desenvolver back‑end em Java com Quarkus.
 
 Este repositório contém um microserviço pequeno com um endpoint `/hello` e testes automatizados.
