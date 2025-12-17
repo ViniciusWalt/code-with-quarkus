@@ -4,64 +4,41 @@
 Quarkus getting-started: serviço REST simples
 
 Versão: 0.1.0
+Repositório mínimo para desenvolvimento com Quarkus.
 
-Repositório de exemplo para praticar desenvolvimento back-end com Java + Quarkus.
-
-Descrição
----------
-Projeto mínimo gerado com Quarkus que expõe um endpoint `/hello`.
-
-Pré-requisitos
---------------
-- JDK 21 (recomendado Temurin/Adoptium)
-- Maven (pode usar o wrapper `mvnw` incluído)
+Como usar (método curto)
+------------------------
+Pré-requisitos:
+- JDK 21
 - Git
 
-Como rodar localmente (desenv - Quarkus Dev Mode)
-------------------------------------------------
-1. Abra um terminal na pasta do projeto.
-2. Inicie o modo de desenvolvimento:
+Clonar e rodar em modo dev:
 
 ```powershell
-./mvnw.cmd quarkus:dev
+git clone https://github.com/ViniciusWalt/code-with-quarkus.git
+cd code-with-quarkus
+.\mvnw.cmd quarkus:dev
+# abrir http://localhost:8080/hello
 ```
 
-3. Acesse o endpoint:
-
-```
-http://localhost:8080/hello
-```
-
-Build e testes
---------------
-- Build (empacotar):
+Build e testes:
 
 ```powershell
-./mvnw.cmd -B package
+.\mvnw.cmd -B -DskipTests package
+.\mvnw.cmd -B verify
 ```
 
-- Executar todos os testes (unit + integration):
+O que está incluído (essencial):
+- `src/` — código-fonte
+- `pom.xml` — configuração do Maven
+- `mvnw`, `mvnw.cmd`, `.mvn/` — Maven wrapper
+- `README.md`, `LICENSE`, `.gitignore`
 
-```powershell
-./mvnw.cmd -B verify
-```
+Observações:
+- Este repositório foi reduzido para conter apenas o essencial para desenvolvimento local.
+- Se precisar da documentação completa, scripts ou workflows de CI, veja a branch `full-backup` no mesmo repositório.
 
-Preparar antes de subir para o GitHub
------------------------------------
-1. Confirme que `target/` não está commitado. O `.gitignore` já inclui `target`.
-2. Revise arquivos sensíveis (nenhum segrego deve ser enviado).
-
-Dicas de migração para outra máquina
-------------------------------------
-Veja `MIGRATE.md` para passos rápidos: instalar JDK 21, clonar repo, usar `./mvnw.cmd` e rodar `quarkus:dev`.
-
-Contribuições
--------------
-Pull requests são bem-vindos. Para dúvidas abra uma issue.
-
-Licença
--------
-MIT — veja o arquivo `LICENSE`.
+-- Fim --
 # code-with-quarkus
 
 Projeto exemplo gerado com Quarkus — ponto de partida para aprender a desenvolver back‑end em Java com Quarkus.
